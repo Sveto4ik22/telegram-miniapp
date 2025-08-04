@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Mini App Example</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    button { padding: 10px 20px; font-size: 16px; cursor: pointer; margin: 5px; }
+    p { font-size: 18px; }
+  </style>
+</head>
+<body>
+
+  <div id="app"></div>
+
+  <script>
+    const app = document.getElementById('app');
+
+    // Показываем кнопку Start
+    function renderStart() {
+      app.innerHTML = '<button id="startBtn">Start</button>';
+      document.getElementById('startBtn').onclick = renderLoginPrompt;
+    }
+
+    // Показываем сообщение Please Login и кнопку Login
+    function renderLoginPrompt() {
+      app.innerHTML = `
+        <p>Please Login</p>
+        <button id="loginBtn">Login</button>
+      `;
+      document.getElementById('loginBtn').onclick = renderLogout;
+    }
+
+    // Показываем сообщение Logged in и кнопку Logout
+    function renderLogout() {
+      app.innerHTML = `
+        <p>You are logged in</p>
+        <button id="logoutBtn">Logout</button>
+      `;
+      document.getElementById('logoutBtn').onclick = renderStart;
+    }
+
+    // Инициализация
+    renderStart();
+  </script>
+
+</body>
+</html>
